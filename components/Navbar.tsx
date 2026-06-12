@@ -14,47 +14,64 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav
-      style={{
-        position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
-        transition: "background 0.3s, border-bottom 0.3s",
-        background: scrolled ? "rgba(10,10,15,0.92)" : "transparent",
-        borderBottom: scrolled ? "1px solid rgba(108,99,255,0.2)" : "1px solid transparent",
-        backdropFilter: scrolled ? "blur(12px)" : "none",
-      }}
-    >
-      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px", display: "flex", alignItems: "center", justifyContent: "space-between", height: 64 }}>
-        <span style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 20, background: "linear-gradient(135deg,#6c63ff,#00d4aa)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-          DT
-        </span>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-[#0a0a0f]/90 border-b border-[#6c63ff]/20 backdrop-blur-md" : "bg-transparent border-b border-transparent"}`}>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16">
+        <span className="gradient-text font-bold text-xl" style={{ fontFamily: "var(--font-display)" }}>DT</span>
 
         {/* Desktop */}
-        <div style={{ display: "flex", gap: 32 }} className="hidden md:flex">
+        <div className="hidden md:flex items-center gap-8">
           {links.map(l => (
             <a key={l} href={`#${l.toLowerCase()}`}
-              style={{ color: "#8888aa", fontSize: 14, fontWeight: 500, textDecoration: "none", transition: "color 0.2s", letterSpacing: "0.02em" }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#e8e8f0")}
-              onMouseLeave={e => (e.currentTarget.style.color = "#8888aa")}
-            >{l}</a>
+              className="text-[#8888aa] text-sm font-medium hover:text-[#e8e8f0] transition-colors duration-200 tracking-wide">
+              {l}
+            </a>
           ))}
-          <a href="/resume" style={{ background: "rgba(108,99,255,0.15)", border: "1px solid rgba(108,99,255,0.4)", color: "#6c63ff", padding: "6px 16px", borderRadius: 6, fontSize: 13, fontWeight: 600, textDecoration: "none", transition: "background 0.2s" }}
-            onMouseEnter={e => (e.currentTarget.style.background = "rgba(108,99,255,0.25)")}
-            onMouseLeave={e => (e.currentTarget.style.background = "rgba(108,99,255,0.15)")}
-          >Resume</a>
+          {/* View Resume */}
+          <a href="/Dilip_Tungariya_Resume.pdf" target="_blank" rel="noreferrer"
+            className="text-[#8888aa] text-sm font-medium hover:text-[#e8e8f0] transition-colors duration-200 tracking-wide">
+            Resume ↗
+          </a>
+          {/* Download Resume */}
+          <a href="/Dilip_Tungariya_Resume.pdf" download="Dilip_Tungariya_Resume.pdf"
+            className="bg-[#6c63ff]/15 border border-[#6c63ff]/40 text-[#6c63ff] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#6c63ff]/25 transition-colors flex items-center gap-1.5">
+            <span>Resume</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </a>
         </div>
 
         {/* Mobile burger */}
-        <button className="md:hidden" onClick={() => setOpen(!open)} style={{ background: "none", border: "none", cursor: "pointer", color: "#e8e8f0", fontSize: 22 }}>
+        <button className="md:hidden text-[#e8e8f0] text-2xl bg-transparent border-none cursor-pointer p-1"
+          onClick={() => setOpen(!open)} aria-label="Toggle menu">
           {open ? "✕" : "☰"}
         </button>
       </div>
 
+      {/* Mobile menu */}
       {open && (
-        <div style={{ background: "rgba(10,10,15,0.98)", borderTop: "1px solid rgba(108,99,255,0.2)", padding: "16px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+        <div className="md:hidden bg-[#0a0a0f]/98 border-t border-[#6c63ff]/20 px-5 py-5 flex flex-col gap-5">
           {links.map(l => (
             <a key={l} href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)}
-              style={{ color: "#8888aa", fontSize: 15, textDecoration: "none" }}>{l}</a>
+              className="text-[#8888aa] text-base hover:text-[#e8e8f0] transition-colors">
+              {l}
+            </a>
           ))}
+          <div className="flex flex-col gap-3 mt-2 pt-4 border-t border-[#1e1e2e]">
+            <a href="/Dilip_Tungariya_Resume.pdf" target="_blank" rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className="text-center border border-[#6c63ff]/40 text-[#6c63ff] py-3 rounded-lg text-sm font-semibold hover:bg-[#6c63ff]/10 transition-colors">
+              View Resume ↗
+            </a>
+            <a href="/Dilip_Tungariya_Resume.pdf" download="Dilip_Tungariya_Resume.pdf"
+              onClick={() => setOpen(false)}
+              className="text-center bg-[#6c63ff] text-white py-3 rounded-lg text-sm font-semibold hover:bg-[#5a54e0] transition-colors flex items-center justify-center gap-2">
+              Download Resume
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </a>
+          </div>
         </div>
       )}
     </nav>

@@ -1,4 +1,5 @@
 "use client";
+
 const jobs = [
   {
     role: "Software Engineer – U2",
@@ -49,56 +50,47 @@ const jobs = [
 
 export default function Experience() {
   return (
-    <section id="experience" style={{ padding: "100px 24px", background: "#0d0d14" }}>
-      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-        <p style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "#00d4aa", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 12 }}>Career</p>
-        <h2 style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.8rem, 3vw, 2.5rem)", fontWeight: 700, color: "#e8e8f0", marginBottom: 60 }}>Work Experience</h2>
+    <section id="experience" className="py-20 sm:py-28 px-5 sm:px-8 bg-[#0d0d14]">
+      <div className="max-w-6xl mx-auto">
+        <span className="eyebrow">Career</span>
+        <h2 className="section-title">Work Experience</h2>
 
-        <div style={{ position: "relative" }}>
-          {/* timeline line */}
-          <div style={{ position: "absolute", left: 18, top: 0, bottom: 0, width: 2, background: "linear-gradient(to bottom, #6c63ff, #00d4aa, transparent)" }} className="hidden md:block" />
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 40 }}>
-            {jobs.map((job, i) => (
-              <div key={i} style={{ display: "flex", gap: 40, position: "relative" }}>
-                {/* dot */}
-                <div style={{ width: 38, height: 38, borderRadius: "50%", background: job.color, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, boxShadow: `0 0 20px ${job.color}55`, marginTop: 4, zIndex: 1 }} className="hidden md:flex">
-                  {i + 1}
+        <div className="flex flex-col gap-6">
+          {jobs.map((job, i) => (
+            <div key={i} className="card p-6 sm:p-8">
+              {/* Header */}
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+                <div>
+                  <h3 className="text-[#e8e8f0] font-bold text-base sm:text-lg" style={{ fontFamily: "var(--font-display)" }}>{job.role}</h3>
+                  <p className="font-semibold text-sm mt-1" style={{ color: job.color }}>{job.company}</p>
                 </div>
-
-                <div style={{ flex: 1, background: "#12121a", border: "1px solid #1e1e2e", borderRadius: 14, padding: "28px 32px", transition: "border-color 0.3s, transform 0.3s" }}
-                  onMouseEnter={e => { e.currentTarget.style.borderColor = `${job.color}55`; e.currentTarget.style.transform = "translateX(4px)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = "#1e1e2e"; e.currentTarget.style.transform = "translateX(0)"; }}
-                >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 8, marginBottom: 6 }}>
-                    <div>
-                      <h3 style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 700, color: "#e8e8f0" }}>{job.role}</h3>
-                      <p style={{ color: job.color, fontSize: 14, fontWeight: 600, marginTop: 2 }}>{job.company}</p>
-                    </div>
-                    <div style={{ textAlign: "right" }}>
-                      <p style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "#8888aa" }}>{job.period}</p>
-                      <p style={{ fontSize: 12, color: "#8888aa", marginTop: 2 }}>{job.location}</p>
-                    </div>
-                  </div>
-
-                  <ul style={{ marginTop: 16, display: "flex", flexDirection: "column", gap: 8 }}>
-                    {job.bullets.map((b, j) => (
-                      <li key={j} style={{ display: "flex", gap: 10, fontSize: 14, color: "#8888aa", lineHeight: 1.6 }}>
-                        <span style={{ color: job.color, flexShrink: 0, marginTop: 4 }}>▸</span>
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 20 }}>
-                    {job.tags.map(t => (
-                      <span key={t} style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: job.color, background: `${job.color}18`, border: `1px solid ${job.color}33`, padding: "3px 10px", borderRadius: 4 }}>{t}</span>
-                    ))}
-                  </div>
+                <div className="sm:text-right flex-shrink-0">
+                  <p className="text-[#8888aa] text-xs" style={{ fontFamily: "var(--font-mono)" }}>{job.period}</p>
+                  <p className="text-[#8888aa] text-xs mt-1">{job.location}</p>
                 </div>
               </div>
-            ))}
-          </div>
+
+              {/* Bullets */}
+              <ul className="flex flex-col gap-2.5 mb-5">
+                {job.bullets.map((b, j) => (
+                  <li key={j} className="flex gap-2.5 text-sm text-[#8888aa] leading-relaxed">
+                    <span className="flex-shrink-0 mt-0.5" style={{ color: job.color }}>▸</span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Tags */}
+              <div className="flex flex-wrap gap-2 pt-4 border-t border-[#1e1e2e]">
+                {job.tags.map(t => (
+                  <span key={t} className="text-xs px-2.5 py-1 rounded font-mono"
+                    style={{ color: job.color, background: `${job.color}18`, border: `1px solid ${job.color}33`, fontFamily: "var(--font-mono)" }}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
