@@ -5,68 +5,72 @@ const ThreeScene = dynamic(() => import("./ThreeScene"), { ssr: false });
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden">
-      {/* 3D canvas */}
-      <div className="absolute inset-0">
+    <section style={{ position: "relative", minHeight: "100vh", display: "flex", alignItems: "center", overflow: "hidden" }}>
+      <div style={{ position: "absolute", inset: 0 }}>
         <ThreeScene />
-        <div className="absolute inset-0"
-          style={{ background: "linear-gradient(90deg, rgba(10,10,15,0.92) 0%, rgba(10,10,15,0.75) 55%, rgba(10,10,15,0.2) 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(10,10,15,0.93) 0%, rgba(10,10,15,0.78) 55%, rgba(10,10,15,0.15) 100%)" }} />
       </div>
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-24 pb-16">
+      <div style={{ position: "relative", zIndex: 10, width: "100%", maxWidth: 1200, margin: "0 auto", padding: "96px 20px 64px" }}>
+        <style>{`
+          @media (min-width: 480px)  { .hero-pad { padding: 96px 28px 64px !important; } }
+          @media (min-width: 768px)  { .hero-pad { padding: 96px 40px 64px !important; } }
+          @media (min-width: 1024px) { .hero-pad { padding: 96px 48px 64px !important; } }
+          .hero-name { font-size: clamp(2.8rem, 8vw, 5.2rem); }
+          .hero-sub  { font-size: clamp(0.92rem, 2vw, 1.15rem); }
+          .hero-stack { font-size: clamp(0.7rem, 1.5vw, 0.85rem); }
+        `}</style>
+
         <span className="eyebrow">Hello, I&apos;m</span>
 
-        <h1 className="font-bold leading-[1.08] mb-4 text-[#e8e8f0]"
-          style={{ fontFamily: "var(--font-display)", fontSize: "clamp(2.6rem, 7vw, 5rem)" }}>
+        <h1 className="hero-name" style={{ fontFamily: "var(--font-display)", fontWeight: 700, lineHeight: 1.08, marginBottom: 14, color: "var(--text)" }}>
           Dilip<br />
           <span className="gradient-text">Tungariya</span>
         </h1>
 
-        <p className="text-[#8888aa] max-w-md leading-relaxed mb-3"
-          style={{ fontSize: "clamp(0.95rem, 2vw, 1.15rem)" }}>
+        <p className="hero-sub" style={{ color: "var(--muted)", maxWidth: 460, lineHeight: 1.75, marginBottom: 10 }}>
           Software Engineer building scalable full-stack systems.
         </p>
-        <p className="text-[#6c63ff] text-xs sm:text-sm mb-8 sm:mb-10"
-          style={{ fontFamily: "var(--font-mono)" }}>
+        <p className="hero-stack" style={{ fontFamily: "var(--font-mono)", color: "#6c63ff", marginBottom: 32 }}>
           Node.js · Nest.js · Angular · Next.js · TypeScript
         </p>
 
-        {/* Primary CTAs */}
-        <div className="flex flex-wrap gap-3 sm:gap-4 mb-4">
+        {/* CTAs */}
+        <div className="cta-row" style={{ marginBottom: 18 }}>
           <a href="#projects" className="btn-primary">View Projects</a>
-          <a href="#contact" className="btn-outline">Get in Touch</a>
+          <a href="#contact"  className="btn-outline">Get in Touch</a>
         </div>
 
-        {/* Resume CTAs */}
-        <div className="flex flex-wrap gap-3 sm:gap-4 mb-12 sm:mb-16">
-          <a href="/Dilip_Tungariya_Resume.pdf" target="_blank" rel="noreferrer"
-            className="flex items-center gap-2 text-[#8888aa] text-sm hover:text-[#e8e8f0] transition-colors duration-200 underline underline-offset-4 decoration-[#8888aa]/40">
-            View Resume ↗
-          </a>
+        {/* Download resume — direct download, no new tab */}
+        <div style={{ marginBottom: 52 }}>
           <a href="/Dilip_Tungariya_Resume.pdf" download="Dilip_Tungariya_Resume.pdf"
-            className="flex items-center gap-1.5 text-[#00d4aa] text-sm hover:text-[#00d4aa]/80 transition-colors duration-200 underline underline-offset-4 decoration-[#00d4aa]/40">
-            Download PDF
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            style={{ display: "inline-flex", alignItems: "center", gap: 7, color: "#00d4aa", fontSize: 13, fontWeight: 500, textDecoration: "none", transition: "color 0.2s" }}
+            onMouseEnter={e => e.currentTarget.style.color = "#00bfa0"}
+            onMouseLeave={e => e.currentTarget.style.color = "#00d4aa"}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
+            Download Resume
           </a>
         </div>
 
         {/* Stats */}
-        <div className="flex flex-wrap gap-8 sm:gap-12">
-          {[["3+", "Years Experience"], ["10+", "Projects Delivered"], ["5", "AI Tools Used"]].map(([num, label]) => (
+        <div className="hero-stats">
+          {[["4+", "Years Experience"], ["10+", "Projects Delivered"], ["5", "AI Tools Used"]].map(([num, label]) => (
             <div key={label}>
-              <p className="gradient-text font-bold" style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.6rem, 4vw, 2.2rem)" }}>{num}</p>
-              <p className="text-[#8888aa] text-xs sm:text-sm mt-1">{label}</p>
+              <p className="gradient-text" style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(1.6rem, 4vw, 2.2rem)" }}>{num}</p>
+              <p style={{ color: "var(--muted)", fontSize: 12, marginTop: 4 }}>{label}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Scroll indicator */}
-      <div className="hidden sm:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 opacity-40">
-        <div className="w-px h-14" style={{ background: "linear-gradient(to bottom, transparent, #6c63ff)" }} />
-        <p className="text-[#8888aa] text-[9px] tracking-widest" style={{ fontFamily: "var(--font-mono)" }}>SCROLL</p>
+      <div style={{ position: "absolute", bottom: 28, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, opacity: 0.4 }}>
+        <div style={{ width: 1, height: 52, background: "linear-gradient(to bottom, transparent, #6c63ff)" }} />
+        <p style={{ fontFamily: "var(--font-mono)", fontSize: 9, color: "var(--muted)", letterSpacing: "0.12em" }}>SCROLL</p>
       </div>
     </section>
   );

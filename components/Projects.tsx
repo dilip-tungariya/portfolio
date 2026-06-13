@@ -3,8 +3,8 @@
 const projects = [
   {
     title: "Aconex – Excel Upload System",
-    subtitle: "Full-Stack Bulk Data Pipeline",
-    description: "Full-stack Excel/CSV bulk upload application with atomic PostgreSQL transactions, exponential backoff retry per batch, and configurable webhook triggers post-upload.",
+    subtitle: "Bulk Data Pipeline",
+    description: "Full-stack Excel/CSV bulk upload with atomic PostgreSQL transactions, exponential backoff retry per batch, and configurable webhook triggers post-upload.",
     highlights: [
       "Atomic all-or-nothing inserts with auto-rollback on failure",
       "Exponential backoff retry for transient DB errors",
@@ -18,7 +18,7 @@ const projects = [
   {
     title: "Enterprise Ticketing Platform",
     subtitle: "Real-Time Support System",
-    description: "Scalable enterprise ticketing platform with Redis caching cutting database load by 40% and Socket.IO enabling instant ticket status updates with 99.9% uptime.",
+    description: "Scalable ticketing platform with Redis caching cutting DB load by 40% and Socket.IO enabling instant ticket updates with 99.9% uptime.",
     highlights: [
       "40% database load reduction via Redis caching",
       "Real-time updates with Socket.IO at 99.9% uptime",
@@ -31,13 +31,13 @@ const projects = [
   },
   {
     title: "Reliance R-PFS",
-    subtitle: "Inventory Management System",
-    description: "Full-stack inventory management for Reliance's piping fabrication division. Micro-service architecture, Elasticsearch-powered catalog search, and 95% client approval rate.",
+    subtitle: "Inventory Management",
+    description: "Full-stack inventory management for Reliance's piping fabrication division. Micro-service architecture, Elasticsearch-powered catalog search, 95% client approval.",
     highlights: [
       "30% faster part retrieval via micro-service architecture",
       "Elasticsearch catalog search across thousands of parts",
       "Real-time notifications via Socket.IO",
-      "95% client approval rate through accurate part verification",
+      "95% client approval rate",
     ],
     tags: ["Nest.js", "Express.js", "Angular 16+", "Elasticsearch", "Socket.IO", "Git"],
     color: "#a78bfa",
@@ -47,41 +47,36 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 sm:py-28 px-5 sm:px-8">
-      <div className="max-w-6xl mx-auto">
+    <section id="projects" className="section-pad">
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <span className="eyebrow">Work</span>
         <h2 className="section-title">Featured Projects</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div className="projects-grid">
           {projects.map((p) => (
-            <div key={p.title} className="card p-6 flex flex-col">
-              {/* Card top */}
-              <div className="flex items-start justify-between gap-3 mb-5">
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
-                  style={{ background: `${p.color}20`, border: `1px solid ${p.color}40` }}>
+            <div key={p.title} className="card" style={{ padding: 24, display: "flex", flexDirection: "column" }}>
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 18 }}>
+                <div style={{ width: 46, height: 46, borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0, background: `${p.color}20`, border: `1px solid ${p.color}40` }}>
                   {p.icon}
                 </div>
-                <span className="text-xs px-2.5 py-1 rounded font-semibold tracking-wide text-right leading-tight"
-                  style={{ color: p.color, background: `${p.color}15`, border: `1px solid ${p.color}30`, fontFamily: "var(--font-mono)" }}>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: p.color, background: `${p.color}15`, border: `1px solid ${p.color}30`, padding: "4px 9px", borderRadius: 4, textAlign: "right", lineHeight: 1.4 }}>
                   {p.subtitle}
                 </span>
               </div>
 
-              <h3 className="text-[#e8e8f0] font-bold text-base mb-2" style={{ fontFamily: "var(--font-display)" }}>{p.title}</h3>
-              <p className="text-[#8888aa] text-sm leading-relaxed mb-4">{p.description}</p>
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 8 }}>{p.title}</h3>
+              <p style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.7, marginBottom: 14 }}>{p.description}</p>
 
-              <ul className="flex flex-col gap-2 mb-5 flex-1">
+              <ul style={{ display: "flex", flexDirection: "column", gap: 7, marginBottom: 16, flex: 1 }}>
                 {p.highlights.map((h) => (
-                  <li key={h} className="flex gap-2 text-xs text-[#8888aa] leading-relaxed">
-                    <span className="flex-shrink-0" style={{ color: p.color }}>✓</span> {h}
+                  <li key={h} style={{ display: "flex", gap: 8, fontSize: 12.5, color: "var(--muted)", lineHeight: 1.5 }}>
+                    <span style={{ color: p.color, flexShrink: 0 }}>✓</span>{h}
                   </li>
                 ))}
               </ul>
 
-              <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#1e1e2e]">
-                {p.tags.map(t => (
-                  <span key={t} className="tag">{t}</span>
-                ))}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, paddingTop: 14, borderTop: "1px solid var(--border)" }}>
+                {p.tags.map(t => <span key={t} className="tag">{t}</span>)}
               </div>
             </div>
           ))}

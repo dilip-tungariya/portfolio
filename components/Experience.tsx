@@ -11,7 +11,7 @@ const jobs = [
       "Designed and developed a Nest.js API for a chemical industry inventory management system, improving data processing efficiency by 25%",
       "Enhanced Angular frontend with RBAC and lazy loading, reducing initial load time by 30% for 50+ contractors",
       "Integrated Elasticsearch with WebSockets for real-time dashboards, reducing manual reconciliation by 40%",
-      "Implemented Angular guards (canActivate, AuthGuard, canLoad) and Kendo UI components",
+      "Implemented Angular guards (canActivate, AuthGuard, canLoad) and Kendo UI components, increasing security by 20%",
       "Delivered a scalable solution supporting 100+ concurrent users, reducing order processing time by 20%",
     ],
     tags: ["Nest.js", "Angular", "Elasticsearch", "WebSockets", "Kendo UI", "RBAC"],
@@ -50,43 +50,36 @@ const jobs = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 sm:py-28 px-5 sm:px-8 bg-[#0d0d14]">
-      <div className="max-w-6xl mx-auto">
+    <section id="experience" className="section-pad" style={{ background: "#0d0d14" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <span className="eyebrow">Career</span>
         <h2 className="section-title">Work Experience</h2>
 
-        <div className="flex flex-col gap-6">
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {jobs.map((job, i) => (
-            <div key={i} className="card p-6 sm:p-8">
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+            <div key={i} className="card" style={{ padding: "24px 24px" }}>
+              <div className="exp-header">
                 <div>
-                  <h3 className="text-[#e8e8f0] font-bold text-base sm:text-lg" style={{ fontFamily: "var(--font-display)" }}>{job.role}</h3>
-                  <p className="font-semibold text-sm mt-1" style={{ color: job.color }}>{job.company}</p>
+                  <h3 style={{ fontFamily: "var(--font-display)", fontSize: 17, fontWeight: 700, color: "var(--text)" }}>{job.role}</h3>
+                  <p style={{ color: job.color, fontSize: 13, fontWeight: 600, marginTop: 3 }}>{job.company}</p>
                 </div>
-                <div className="sm:text-right flex-shrink-0">
-                  <p className="text-[#8888aa] text-xs" style={{ fontFamily: "var(--font-mono)" }}>{job.period}</p>
-                  <p className="text-[#8888aa] text-xs mt-1">{job.location}</p>
+                <div style={{ flexShrink: 0 }}>
+                  <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--muted)" }}>{job.period}</p>
+                  <p style={{ fontSize: 11, color: "var(--muted)", marginTop: 3 }}>{job.location}</p>
                 </div>
               </div>
 
-              {/* Bullets */}
-              <ul className="flex flex-col gap-2.5 mb-5">
+              <ul style={{ display: "flex", flexDirection: "column", gap: 9, marginBottom: 18 }}>
                 {job.bullets.map((b, j) => (
-                  <li key={j} className="flex gap-2.5 text-sm text-[#8888aa] leading-relaxed">
-                    <span className="flex-shrink-0 mt-0.5" style={{ color: job.color }}>▸</span>
-                    {b}
+                  <li key={j} style={{ display: "flex", gap: 9, fontSize: 13.5, color: "var(--muted)", lineHeight: 1.65 }}>
+                    <span style={{ color: job.color, flexShrink: 0, marginTop: 2 }}>▸</span>{b}
                   </li>
                 ))}
               </ul>
 
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 pt-4 border-t border-[#1e1e2e]">
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 7, paddingTop: 14, borderTop: "1px solid var(--border)" }}>
                 {job.tags.map(t => (
-                  <span key={t} className="text-xs px-2.5 py-1 rounded font-mono"
-                    style={{ color: job.color, background: `${job.color}18`, border: `1px solid ${job.color}33`, fontFamily: "var(--font-mono)" }}>
-                    {t}
-                  </span>
+                  <span key={t} className="tag" style={{ color: job.color, background: `${job.color}18`, border: `1px solid ${job.color}33` }}>{t}</span>
                 ))}
               </div>
             </div>
